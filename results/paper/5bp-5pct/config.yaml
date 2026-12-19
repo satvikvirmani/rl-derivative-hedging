@@ -1,0 +1,64 @@
+name: paper/5bp-5pct
+heston:
+  s0: 100.0
+  v0: 0.04
+  kappa: 1.03
+  theta: 0.08
+  xi: 1.0
+  rho: -0.65
+  r: 0.0
+contract:
+  strike: 100.0
+  maturity_days: 60
+  hedge_strike: 100.0
+  hedge_maturity_days: 120
+  steps_per_day: 5
+costs:
+  stock: 0.0005
+  option: 0.05
+env:
+  risk_aversion: 1.0
+  h_low: 0.0
+  h_high: 1.0
+  reward_scale: 10.0
+  init_holdings: delta_vega
+  reward_mode: martingale_cv
+  features: paper
+  action_mode: absolute
+  residual_width: 0.5
+ppo:
+  actor_hidden:
+  - 128
+  - 128
+  critic_hidden:
+  - 128
+  - 128
+  - 128
+  - 128
+  lr: 0.0003
+  clip_eps: 0.1
+  vf_coef: 0.5
+  gamma: null
+  gae_lambda: 0.99
+  epochs: 25
+  batch_episodes: 128
+  iterations: 300
+  minibatch_size: 3840
+  ent_coef: 0.0
+  max_grad_norm: 0.5
+  init_log_std: -0.5
+  target_kl: 0.02
+  eval_every: 10
+  device: cpu
+sim:
+  n_train_paths: 40000
+  n_test_paths: 10000
+  n_val_paths: 1000
+  seed_train: 7
+  seed_val: 11
+  seed_test: 2026
+  substeps: 4
+  quad_nodes: 160
+  cache_dir: data_cache
+seed: 0
+output_dir: results
